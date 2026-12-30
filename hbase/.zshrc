@@ -175,7 +175,7 @@ else
     # lcop="%B%F{magenta}❧%f%b"
     lcop="%B%F{magenta}∴%f%b"
 fi
-PROMPT="%B%F{white}%*%f%b E%? %B%F{blue}%m%f%b %F{green}%1~%f $lcop "
+PROMPT="%B%F{white}%*%f%b E%? %F{cyan}%n%f %B%F{blue}%m%f%b %F{green}%1~%f $lcop "
 
 # Turn off Apple's zsh session restore gunk
 SHELL_SESSIONS_DISABLE=1
