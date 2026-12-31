@@ -169,13 +169,15 @@ export SAVEHIST="5000"
 # A basic prompt
 # If starship is installed, it may override this
 if [[ $EUID == 0 ]]; then
+    prompt_user_color=red
     lcop="%B%F{red}☭%f%b"
 else
+    prompt_user_color=cyan
     # lcop="%B%F{magenta}❦%f%b"
     # lcop="%B%F{magenta}❧%f%b"
     lcop="%B%F{magenta}∴%f%b"
 fi
-PROMPT="%B%F{white}%*%f%b E%? %F{cyan}%n%f %B%F{blue}%m%f%b %F{green}%1~%f $lcop "
+PROMPT="%B%F{white}%*%f%b E%? %F{$prompt_user_color}%n%f %B%F{blue}%m%f%b %F{green}%1~%f $lcop "
 
 # Turn off Apple's zsh session restore gunk
 SHELL_SESSIONS_DISABLE=1

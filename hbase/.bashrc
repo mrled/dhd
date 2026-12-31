@@ -198,6 +198,7 @@ ansi_fg_green=$(ansi fg=green)
 ansi_fg_gray=$(ansi mode=unbold fg=white)
 ansi_fg_red=$(ansi fg=red)
 ansi_fg_blue=$(ansi fg=blue)
+ansi_fg_cyan=$(ansi fg=cyan)
 bashprompt() {
     # Gather the exit code first, in case something resets it
     exitcoderaw="$?"
@@ -238,12 +239,17 @@ bashprompt() {
     # lcop = last character of prompt
     # Use bash's $EUID variable to avoid having to shell out to 'id'
     lcopraw='>'
+    lcopcolor="$ansi_fg_blue"
+    usercolor="$ansi_fg_cyan"
     if test "$EUID" -eq 0; then
         lcopraw='#'
+        lcopcolor="$ansi_fg_red"
+        usercolor="$ansi_fg_red"
     fi
-    lcop="\[${ansi_bold}${ansi_fg_blue}\]${lcopraw}\[${ansi_reset}\]"
+    promptuser="\[${usercolor}\]\\u\[${ansi_reset}\]"
+    lcop="\[${ansi_bold}${lcopcolor}\]${lcopraw}\[${ansi_reset}\]"
 
-    export PS1="${init}${date} ${exitcode} ${hostname} ${workdir} ${lcop} "
+    export PS1="${init}${date} ${exitcode} ${promptuser} ${hostname} ${workdir} ${lcop} "
 }
 
 # Currently, Warp can't handle PROMPT_COMMAND
